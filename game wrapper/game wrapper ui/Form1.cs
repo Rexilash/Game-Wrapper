@@ -22,6 +22,8 @@ namespace game_wrapper_ui
         const int GWL_STYLE = -16;
         const int WS_CAPTION = 0x00C00000;
         const int WS_THICKFRAME = 0x00040000;
+        const int WS_MAXIMIZEBOX = 0x00010000;
+        const int WS_SYSMENU = 0x00080000;
 
         private OverlayForm _overlay;
 
@@ -209,9 +211,25 @@ namespace game_wrapper_ui
                         int h = (int)numericScreenResH.Value;
                         SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040);
                     }
+                    else if (selectedStyle == "Windowed")
+                    {
+                        int style = GetWindowLong(hWnd, GWL_STYLE);
+
+                        style |= (WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MAXIMIZEBOX);
+                        SetWindowLong(hWnd, GWL_STYLE, style);
+
+                        int w = (int)numericScreenResW.Value;
+                        int h = (int)numericScreenResH.Value;
+
+                        int screenW = Screen.PrimaryScreen.Bounds.Width;
+                        int screenH = Screen.PrimaryScreen.Bounds.Height;
+                        int posX = (screenW / 2) - (w / 2);
+                        int posY = (screenH / 2) - (h / 2);
+
+                        SetWindowPos(hWnd, IntPtr.Zero, posX, posY, w, h, 0x0040);
+                    }
 
                     SaveSettingsToIni();
-                    MessageBox.Show("Optimization and Borderless mode applied.");
                 }
                 catch (Exception ex)
                 {
