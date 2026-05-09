@@ -1,6 +1,6 @@
 ﻿namespace game_wrapper_ui
 {
-    partial class Form1
+    partial class MainScreen
     {
         /// <summary>
         ///  Required designer variable.
@@ -43,9 +43,11 @@
             labelRAM = new Label();
             labelCPU_Core = new Label();
             tableResources = new Label();
+            checkBoxCrosshair = new CheckBox();
             comboBoxWindowStyle = new ComboBox();
             labelWindowStyle = new Label();
-            checkBoxCrosshair = new CheckBox();
+            label1 = new Label();
+            checkBox_FullscreenOverlay = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -131,12 +133,14 @@
             tableLayoutPanel1.Controls.Add(labelRAM, 0, 3);
             tableLayoutPanel1.Controls.Add(labelCPU_Core, 0, 4);
             tableLayoutPanel1.Controls.Add(tableResources, 0, 0);
+            tableLayoutPanel1.Controls.Add(checkBoxCrosshair, 1, 8);
             tableLayoutPanel1.Controls.Add(comboBoxWindowStyle, 1, 6);
             tableLayoutPanel1.Controls.Add(labelWindowStyle, 0, 6);
-            tableLayoutPanel1.Controls.Add(checkBoxCrosshair, 1, 7);
+            tableLayoutPanel1.Controls.Add(label1, 0, 7);
+            tableLayoutPanel1.Controls.Add(checkBox_FullscreenOverlay, 1, 7);
             tableLayoutPanel1.Location = new Point(3, 3);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 8;
+            tableLayoutPanel1.RowCount = 9;
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 29F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
@@ -144,7 +148,8 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 31F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 16F));
             tableLayoutPanel1.Size = new Size(300, 304);
             tableLayoutPanel1.TabIndex = 0;
             // 
@@ -221,6 +226,17 @@
             tableResources.Text = "Resource Manager";
             tableResources.Click += tableResources_Click;
             // 
+            // checkBoxCrosshair
+            // 
+            checkBoxCrosshair.AutoSize = true;
+            checkBoxCrosshair.Location = new Point(182, 200);
+            checkBoxCrosshair.Name = "checkBoxCrosshair";
+            checkBoxCrosshair.Size = new Size(100, 19);
+            checkBoxCrosshair.TabIndex = 11;
+            checkBoxCrosshair.Text = "Add Crosshair";
+            checkBoxCrosshair.UseVisualStyleBackColor = true;
+            checkBoxCrosshair.CheckedChanged += checkBox1_CheckedChanged;
+            // 
             // comboBoxWindowStyle
             // 
             comboBoxWindowStyle.FormattingEnabled = true;
@@ -234,29 +250,40 @@
             // 
             labelWindowStyle.Location = new Point(3, 130);
             labelWindowStyle.Name = "labelWindowStyle";
-            labelWindowStyle.Size = new Size(173, 26);
+            labelWindowStyle.Size = new Size(173, 36);
             labelWindowStyle.TabIndex = 10;
             labelWindowStyle.Text = "Window Style";
             labelWindowStyle.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // checkBoxCrosshair
+            // label1
             // 
-            checkBoxCrosshair.AutoSize = true;
-            checkBoxCrosshair.Location = new Point(182, 162);
-            checkBoxCrosshair.Name = "checkBoxCrosshair";
-            checkBoxCrosshair.Size = new Size(100, 19);
-            checkBoxCrosshair.TabIndex = 11;
-            checkBoxCrosshair.Text = "Add Crosshair";
-            checkBoxCrosshair.UseVisualStyleBackColor = true;
-            checkBoxCrosshair.CheckedChanged += checkBox1_CheckedChanged;
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 166);
+            label1.Name = "label1";
+            label1.Size = new Size(173, 31);
+            label1.TabIndex = 13;
+            label1.Text = "Force Fullscreen Overlay (30 FPS)";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.Click += label1_Click_2;
             // 
-            // Form1
+            // checkBox_FullscreenOverlay
+            // 
+            checkBox_FullscreenOverlay.AutoSize = true;
+            checkBox_FullscreenOverlay.Location = new Point(182, 169);
+            checkBox_FullscreenOverlay.Name = "checkBox_FullscreenOverlay";
+            checkBox_FullscreenOverlay.Size = new Size(15, 14);
+            checkBox_FullscreenOverlay.TabIndex = 14;
+            checkBox_FullscreenOverlay.UseVisualStyleBackColor = true;
+            checkBox_FullscreenOverlay.CheckedChanged += checkBox_FullscreenOverlay_CheckedChanged;
+            // 
+            // MainScreen
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(splitContainer1);
-            Name = "Form1";
+            Name = "MainScreen";
             Text = "Form1";
             Load += Form1_Load;
             splitContainer1.Panel1.ResumeLayout(false);
@@ -293,5 +320,7 @@
         private ComboBox comboBoxWindowStyle;
         private Label labelWindowStyle;
         private CheckBox checkBoxCrosshair;
+        private Label label1;
+        private CheckBox checkBox_FullscreenOverlay;
     }
 }

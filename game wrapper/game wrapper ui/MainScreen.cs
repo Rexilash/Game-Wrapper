@@ -1,12 +1,16 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using static game_wrapper_ui.ProjectorForm;
 
 namespace game_wrapper_ui
 {
-    public partial class Form1 : Form
+    public partial class MainScreen : Form
     {
         private string selectedStyle = "Borderless";
 
+
+        [DllImport("user32.dll")]
+        public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
         [DllImport("user32.dll")]
         static extern int GetWindowLong(IntPtr hWnd, int nIndex);
 
@@ -18,16 +22,28 @@ namespace game_wrapper_ui
 
         [DllImport("psapi.dll")]
         static extern bool EmptyWorkingSet(IntPtr hProcess);
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
 
         const int GWL_STYLE = -16;
         const int WS_CAPTION = 0x00C00000;
         const int WS_THICKFRAME = 0x00040000;
         const int WS_MAXIMIZEBOX = 0x00010000;
         const int WS_SYSMENU = 0x00080000;
+        const uint SWP_NOSENDCHANGIG = 0x0400;
+        const uint SWP_ASYNCWINDOWPOS = 0x4000;
 
         private OverlayForm _overlay;
+        private ProjectorForm _projector;
+        private System.Windows.Forms.Timer _anchorTimer;
 
-        public Form1()
+        public MainScreen()
         {
             InitializeComponent();
             RefreshProcessList();
@@ -195,6 +211,9 @@ namespace game_wrapper_ui
                         return;
                     }
 
+                    if (_overlay != null && !_overlay.IsDisposed) _overlay.Close();
+                    if (_projector != null && !_projector.IsDisposed) _projector.Close();
+
                     // CPU & RAM
                     int cores = (int)numericCPU_CoreCount.Value;
                     game.ProcessorAffinity = (IntPtr)((1 << cores) - 1);
@@ -209,7 +228,7 @@ namespace game_wrapper_ui
 
                         int w = (int)numericScreenResW.Value;
                         int h = (int)numericScreenResH.Value;
-                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040);
+                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040 | SWP_NOSENDCHANGIG | SWP_ASYNCWINDOWPOS);
                     }
                     else if (selectedStyle == "Windowed")
                     {
@@ -229,6 +248,26 @@ namespace game_wrapper_ui
                         SetWindowPos(hWnd, IntPtr.Zero, posX, posY, w, h, 0x0040);
                     }
 
+                    if (checkBox_FullscreenOverlay.Checked)
+                    {
+                        selectedStyle = "Borderless";
+
+                        _projector = new ProjectorForm(hWnd, 30);
+                        _projector.Show();
+                    }
+
+                    if (checkBoxCrosshair.Checked)
+                    {
+                        _overlay = new OverlayForm();
+
+                        if (_projector != null && !_projector.IsDisposed)
+                        {
+                            _overlay.Owner = _projector;
+                        }
+
+                        _overlay.Show();
+                    }
+                     
                     SaveSettingsToIni();
                 }
                 catch (Exception ex)
@@ -236,6 +275,37 @@ namespace game_wrapper_ui
                     MessageBox.Show($"Error: {ex.Message}");
                 }
             }
+        }
+
+        private void numericUpDown1_ValueChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click_2(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox_FullscreenOverlay_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBox_FullscreenOverlay.Checked)
+            {
+                comboBoxWindowStyle.SelectedItem = "Borderless";
+                selectedStyle = "Borderless";
+
+                comboBoxWindowStyle.Enabled = false;
+            }
+            else
+            {
+                comboBoxWindowStyle.Enabled = true;
+            }
+        }
+
+        private void MainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (_projector != null) _projector.Dispose();
+            if (_overlay != null) _overlay.Dispose();
         }
     }
 }
