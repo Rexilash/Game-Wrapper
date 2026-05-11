@@ -12,6 +12,9 @@ namespace game_wrapper_ui
         const int WS_EX_LAYERED = 0x80000;
         const int WS_EX_TRANSPARENT = 0x20;
 
+        // DLL imports
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
         [DllImport("user32.dll")]
         static extern int GetWindowLong(IntPtr hWnd, int nIndex);
         [DllImport("user32.dll")]
@@ -28,21 +31,26 @@ namespace game_wrapper_ui
         private IntPtr _targetHwnd = IntPtr.Zero;
         private System.Windows.Forms.Timer _trackingTimer;
 
-        // Constructor now accepts a target window handle (the game or the projector)
+        // Constructor
         public OverlayForm(Form owner = null)
         {
+            SetProcessDPIAware();
+
             InitializeComponent();
 
             // Basic Window Setup
             this.FormBorderStyle = FormBorderStyle.None;
             this.TopMost = true;
             this.ShowInTaskbar = false;
-            this.BackColor = Color.White; // Using Magenta is safer for transparency than White
-            this.TransparencyKey = Color.White;
+            this.BackColor = Color.Black;
+            this.TransparencyKey = Color.Black;
 
             // Set size to a fixed square
             this.Width = 100;
             this.Height = 100;
+
+            int initialStyle = GetWindowLong(this.Handle, -20);
+            SetWindowLong(this.Handle, -20, initialStyle | 0x80000 | 0x20);
 
             Rectangle screen = Screen.PrimaryScreen.Bounds;
             this.StartPosition = FormStartPosition.Manual;
@@ -52,17 +60,22 @@ namespace game_wrapper_ui
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            // Smooth lines look better for gaming
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            using (Pen pen = new Pen(Color.Lime, 1)) // High-visibility Lime
-            {
-                int mid = this.Width / 2; // Center point of our 100x100 form
-                int size = 5; // Length of the crosshair arms
+            float centerX = this.ClientRectangle.Width / 2.0f;
+            float centerY = this.ClientRectangle.Height / 2.0f;
 
-                e.Graphics.DrawLine(pen, mid - size, mid, mid + size, mid); // Horizontal
-                e.Graphics.DrawLine(pen, mid, mid - size, mid, mid + size); // Vertical
+            using (Pen pen = new Pen(Color.Red, 1))
+            {
+                float size = 6.0f;
+
+                // Horizontal: (Center - size) to (Center + size)
+                e.Graphics.DrawLine(pen, centerX - size, centerY, centerX + size, centerY);
+
+                // Vertical: (Center - size) to (Center + size)
+                e.Graphics.DrawLine(pen, centerX, centerY - size, centerX, centerY + size);
             }
         }
+        protected override bool ShowWithoutActivation => true;
     }
 }

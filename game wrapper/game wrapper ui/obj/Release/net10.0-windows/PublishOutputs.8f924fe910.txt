@@ -1,0 +1,5 @@
+C:\codeProjects\finished\ReleaseGameWrapper\game wrapper ui.exe
+C:\codeProjects\finished\ReleaseGameWrapper\game wrapper ui.dll
+C:\codeProjects\finished\ReleaseGameWrapper\game wrapper ui.deps.json
+C:\codeProjects\finished\ReleaseGameWrapper\game wrapper ui.runtimeconfig.json
+C:\codeProjects\finished\ReleaseGameWrapper\game wrapper ui.pdb

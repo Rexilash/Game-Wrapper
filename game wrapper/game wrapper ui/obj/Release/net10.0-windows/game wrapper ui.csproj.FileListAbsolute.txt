@@ -1,0 +1,18 @@
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\bin\Release\net10.0-windows\game wrapper ui.exe
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\bin\Release\net10.0-windows\game wrapper ui.deps.json
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\bin\Release\net10.0-windows\game wrapper ui.runtimeconfig.json
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\bin\Release\net10.0-windows\game wrapper ui.dll
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\bin\Release\net10.0-windows\game wrapper ui.pdb
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game_wrapper_ui.MainScreen.resources
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game_wrapper_ui.OverlayForm.resources
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.csproj.GenerateResource.cache
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.GeneratedMSBuildEditorConfig.editorconfig
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.AssemblyInfoInputs.cache
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.AssemblyInfo.cs
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.csproj.CoreCompileInputs.cache
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.sourcelink.json
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.dll
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\refint\game wrapper ui.dll
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.pdb
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\game wrapper ui.genruntimeconfig.cache
+C:\codeProjects\GameWrapper\game wrapper\game wrapper ui\obj\Release\net10.0-windows\ref\game wrapper ui.dll

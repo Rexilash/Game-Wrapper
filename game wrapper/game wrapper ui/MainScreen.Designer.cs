@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             splitContainer1 = new SplitContainer();
+            listProcesses = new ListBox();
             buttonRefreshList = new Button();
             labelProcess = new Label();
-            listProcesses = new ListBox();
             buttonApplyConfig = new Button();
             tableLayoutPanel1 = new TableLayoutPanel();
             numericScreenResW = new NumericUpDown();
@@ -41,13 +41,11 @@
             labelResWidth = new Label();
             labelResHeight = new Label();
             labelRAM = new Label();
-            labelCPU_Core = new Label();
             tableResources = new Label();
-            checkBoxCrosshair = new CheckBox();
             comboBoxWindowStyle = new ComboBox();
             labelWindowStyle = new Label();
-            label1 = new Label();
-            checkBox_FullscreenOverlay = new CheckBox();
+            checkBoxCrosshair = new CheckBox();
+            labelCPU_Core = new Label();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -66,9 +64,9 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(listProcesses);
             splitContainer1.Panel1.Controls.Add(buttonRefreshList);
             splitContainer1.Panel1.Controls.Add(labelProcess);
-            splitContainer1.Panel1.Controls.Add(listProcesses);
             splitContainer1.Panel1.Paint += splitContainer1_Panel1_Paint_1;
             // 
             // splitContainer1.Panel2
@@ -76,12 +74,21 @@
             splitContainer1.Panel2.Controls.Add(buttonApplyConfig);
             splitContainer1.Panel2.Controls.Add(tableLayoutPanel1);
             splitContainer1.Size = new Size(776, 363);
-            splitContainer1.SplitterDistance = 466;
+            splitContainer1.SplitterDistance = 396;
             splitContainer1.TabIndex = 0;
+            // 
+            // listProcesses
+            // 
+            listProcesses.FormattingEnabled = true;
+            listProcesses.Location = new Point(0, 0);
+            listProcesses.Name = "listProcesses";
+            listProcesses.Size = new Size(393, 304);
+            listProcesses.TabIndex = 0;
+            listProcesses.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // buttonRefreshList
             // 
-            buttonRefreshList.Location = new Point(360, 313);
+            buttonRefreshList.Location = new Point(290, 310);
             buttonRefreshList.Name = "buttonRefreshList";
             buttonRefreshList.Size = new Size(103, 47);
             buttonRefreshList.TabIndex = 3;
@@ -100,18 +107,9 @@
             labelProcess.UseMnemonic = false;
             labelProcess.Click += label1_Click;
             // 
-            // listProcesses
-            // 
-            listProcesses.FormattingEnabled = true;
-            listProcesses.Location = new Point(3, 3);
-            listProcesses.Name = "listProcesses";
-            listProcesses.Size = new Size(460, 304);
-            listProcesses.TabIndex = 0;
-            listProcesses.SelectedIndexChanged += listBox1_SelectedIndexChanged;
-            // 
             // buttonApplyConfig
             // 
-            buttonApplyConfig.Location = new Point(188, 313);
+            buttonApplyConfig.Location = new Point(258, 310);
             buttonApplyConfig.Name = "buttonApplyConfig";
             buttonApplyConfig.Size = new Size(115, 47);
             buttonApplyConfig.TabIndex = 1;
@@ -131,13 +129,11 @@
             tableLayoutPanel1.Controls.Add(labelResWidth, 0, 1);
             tableLayoutPanel1.Controls.Add(labelResHeight, 0, 2);
             tableLayoutPanel1.Controls.Add(labelRAM, 0, 3);
-            tableLayoutPanel1.Controls.Add(labelCPU_Core, 0, 4);
             tableLayoutPanel1.Controls.Add(tableResources, 0, 0);
-            tableLayoutPanel1.Controls.Add(checkBoxCrosshair, 1, 8);
             tableLayoutPanel1.Controls.Add(comboBoxWindowStyle, 1, 6);
             tableLayoutPanel1.Controls.Add(labelWindowStyle, 0, 6);
-            tableLayoutPanel1.Controls.Add(label1, 0, 7);
-            tableLayoutPanel1.Controls.Add(checkBox_FullscreenOverlay, 1, 7);
+            tableLayoutPanel1.Controls.Add(checkBoxCrosshair, 1, 7);
+            tableLayoutPanel1.Controls.Add(labelCPU_Core, 0, 4);
             tableLayoutPanel1.Location = new Point(3, 3);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 9;
@@ -150,35 +146,35 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle());
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 31F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 16F));
-            tableLayoutPanel1.Size = new Size(300, 304);
+            tableLayoutPanel1.Size = new Size(370, 304);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // numericScreenResW
             // 
-            numericScreenResW.Location = new Point(182, 21);
+            numericScreenResW.Location = new Point(223, 21);
             numericScreenResW.Name = "numericScreenResW";
-            numericScreenResW.Size = new Size(115, 23);
+            numericScreenResW.Size = new Size(144, 23);
             numericScreenResW.TabIndex = 0;
             // 
             // numericScreenResH
             // 
-            numericScreenResH.Location = new Point(182, 50);
+            numericScreenResH.Location = new Point(223, 50);
             numericScreenResH.Name = "numericScreenResH";
-            numericScreenResH.Size = new Size(115, 23);
+            numericScreenResH.Size = new Size(144, 23);
             numericScreenResH.TabIndex = 1;
             // 
             // numericRAM
             // 
-            numericRAM.Location = new Point(182, 77);
+            numericRAM.Location = new Point(223, 77);
             numericRAM.Name = "numericRAM";
-            numericRAM.Size = new Size(115, 23);
+            numericRAM.Size = new Size(144, 23);
             numericRAM.TabIndex = 2;
             // 
             // numericCPU_CoreCount
             // 
-            numericCPU_CoreCount.Location = new Point(182, 104);
+            numericCPU_CoreCount.Location = new Point(223, 104);
             numericCPU_CoreCount.Name = "numericCPU_CoreCount";
-            numericCPU_CoreCount.Size = new Size(115, 23);
+            numericCPU_CoreCount.Size = new Size(144, 23);
             numericCPU_CoreCount.TabIndex = 3;
             // 
             // labelResWidth
@@ -208,15 +204,6 @@
             labelRAM.Text = "RAM";
             labelRAM.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // labelCPU_Core
-            // 
-            labelCPU_Core.Location = new Point(3, 101);
-            labelCPU_Core.Name = "labelCPU_Core";
-            labelCPU_Core.Size = new Size(173, 26);
-            labelCPU_Core.TabIndex = 7;
-            labelCPU_Core.Text = "CPU Core(s)";
-            labelCPU_Core.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // tableResources
             // 
             tableResources.Location = new Point(3, 0);
@@ -226,23 +213,12 @@
             tableResources.Text = "Resource Manager";
             tableResources.Click += tableResources_Click;
             // 
-            // checkBoxCrosshair
-            // 
-            checkBoxCrosshair.AutoSize = true;
-            checkBoxCrosshair.Location = new Point(182, 200);
-            checkBoxCrosshair.Name = "checkBoxCrosshair";
-            checkBoxCrosshair.Size = new Size(100, 19);
-            checkBoxCrosshair.TabIndex = 11;
-            checkBoxCrosshair.Text = "Add Crosshair";
-            checkBoxCrosshair.UseVisualStyleBackColor = true;
-            checkBoxCrosshair.CheckedChanged += checkBox1_CheckedChanged;
-            // 
             // comboBoxWindowStyle
             // 
             comboBoxWindowStyle.FormattingEnabled = true;
-            comboBoxWindowStyle.Location = new Point(182, 133);
+            comboBoxWindowStyle.Location = new Point(223, 133);
             comboBoxWindowStyle.Name = "comboBoxWindowStyle";
-            comboBoxWindowStyle.Size = new Size(115, 23);
+            comboBoxWindowStyle.Size = new Size(144, 23);
             comboBoxWindowStyle.TabIndex = 9;
             comboBoxWindowStyle.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
@@ -255,36 +231,36 @@
             labelWindowStyle.Text = "Window Style";
             labelWindowStyle.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // label1
+            // checkBoxCrosshair
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 166);
-            label1.Name = "label1";
-            label1.Size = new Size(173, 31);
-            label1.TabIndex = 13;
-            label1.Text = "Force Fullscreen Overlay (30 FPS)";
-            label1.TextAlign = ContentAlignment.MiddleCenter;
-            label1.Click += label1_Click_2;
+            checkBoxCrosshair.AutoSize = true;
+            checkBoxCrosshair.Location = new Point(223, 169);
+            checkBoxCrosshair.Name = "checkBoxCrosshair";
+            checkBoxCrosshair.Size = new Size(100, 19);
+            checkBoxCrosshair.TabIndex = 11;
+            checkBoxCrosshair.Text = "Add Crosshair";
+            checkBoxCrosshair.UseVisualStyleBackColor = true;
+            checkBoxCrosshair.CheckedChanged += checkBox1_CheckedChanged;
             // 
-            // checkBox_FullscreenOverlay
+            // labelCPU_Core
             // 
-            checkBox_FullscreenOverlay.AutoSize = true;
-            checkBox_FullscreenOverlay.Location = new Point(182, 169);
-            checkBox_FullscreenOverlay.Name = "checkBox_FullscreenOverlay";
-            checkBox_FullscreenOverlay.Size = new Size(15, 14);
-            checkBox_FullscreenOverlay.TabIndex = 14;
-            checkBox_FullscreenOverlay.UseVisualStyleBackColor = true;
-            checkBox_FullscreenOverlay.CheckedChanged += checkBox_FullscreenOverlay_CheckedChanged;
+            labelCPU_Core.Location = new Point(3, 101);
+            labelCPU_Core.Name = "labelCPU_Core";
+            labelCPU_Core.Size = new Size(173, 26);
+            labelCPU_Core.TabIndex = 7;
+            labelCPU_Core.Text = "CPU Core(s)";
+            labelCPU_Core.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // MainScreen
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 387);
             Controls.Add(splitContainer1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "MainScreen";
-            Text = "Form1";
+            Text = "Game Wrapper";
             Load += Form1_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel1.PerformLayout();
@@ -320,7 +296,5 @@
         private ComboBox comboBoxWindowStyle;
         private Label labelWindowStyle;
         private CheckBox checkBoxCrosshair;
-        private Label label1;
-        private CheckBox checkBox_FullscreenOverlay;
     }
 }

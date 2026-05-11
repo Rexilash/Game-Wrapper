@@ -1,16 +1,13 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using static game_wrapper_ui.ProjectorForm;
 
 namespace game_wrapper_ui
 {
     public partial class MainScreen : Form
     {
         private string selectedStyle = "Borderless";
+        private OverlayForm _overlay;
 
-
-        [DllImport("user32.dll")]
-        public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
         [DllImport("user32.dll")]
         static extern int GetWindowLong(IntPtr hWnd, int nIndex);
 
@@ -22,26 +19,12 @@ namespace game_wrapper_ui
 
         [DllImport("psapi.dll")]
         static extern bool EmptyWorkingSet(IntPtr hProcess);
-        [StructLayout(LayoutKind.Sequential)]
-        public struct RECT
-        {
-            public int Left;
-            public int Top;
-            public int Right;
-            public int Bottom;
-        }
 
         const int GWL_STYLE = -16;
         const int WS_CAPTION = 0x00C00000;
         const int WS_THICKFRAME = 0x00040000;
         const int WS_MAXIMIZEBOX = 0x00010000;
         const int WS_SYSMENU = 0x00080000;
-        const uint SWP_NOSENDCHANGIG = 0x0400;
-        const uint SWP_ASYNCWINDOWPOS = 0x4000;
-
-        private OverlayForm _overlay;
-        private ProjectorForm _projector;
-        private System.Windows.Forms.Timer _anchorTimer;
 
         public MainScreen()
         {
@@ -51,19 +34,21 @@ namespace game_wrapper_ui
 
         private void RefreshProcessList()
         {
+            listProcesses.BeginUpdate();
             listProcesses.Items.Clear();
             var processes = Process.GetProcesses()
                 .Where(p => !string.IsNullOrEmpty(p.MainWindowTitle))
-                .OrderByDescending(p => p.WorkingSet64);
+                .OrderByDescending(p => p.ProcessName);
 
             foreach (var p in processes)
             {
                 listProcesses.Items.Add(new ProcessItem
                 {
-                    Name = $"{p.ProcessName} ({p.WorkingSet64 / 1024 / 1024} MB)",
+                    Name = p.ProcessName,
                     Id = p.Id
                 });
             }
+            listProcesses.EndUpdate();
         }
 
         private void SaveSettingsToIni()
@@ -81,7 +66,6 @@ namespace game_wrapper_ui
                 writer.WriteLine($"MaxRAM_MB={numericRAM.Value}");
 
                 writer.WriteLine("[Features]");
-                // This is the toggle your DLL will check
                 writer.WriteLine($"Crosshair={(checkBoxCrosshair.Checked ? 1 : 0)}");
             }
         }
@@ -103,16 +87,7 @@ namespace game_wrapper_ui
 
         private void button1_Click(object sender, EventArgs e) // refresh
         {
-            listProcesses.Items.Clear();
-            Process[] processList = Process.GetProcesses();
-
-            foreach (Process p in processList)
-            {
-                if (!string.IsNullOrEmpty(p.MainWindowTitle))
-                {
-                    listProcesses.Items.Add(new ProcessItem { Name = p.ProcessName, Id = p.Id });
-                }
-            }
+            RefreshProcessList();
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -212,33 +187,29 @@ namespace game_wrapper_ui
                     }
 
                     if (_overlay != null && !_overlay.IsDisposed) _overlay.Close();
-                    if (_projector != null && !_projector.IsDisposed) _projector.Close();
+
+                    EmptyWorkingSet(game.Handle);
 
                     // CPU & RAM
                     int cores = (int)numericCPU_CoreCount.Value;
                     game.ProcessorAffinity = (IntPtr)((1 << cores) - 1);
                     EmptyWorkingSet(game.Handle);
 
+                    int style = GetWindowLong(hWnd, GWL_STYLE);
+                    int w = (int)numericScreenResW.Value;
+                    int h = (int)numericScreenResH.Value;
+
                     // Window Styling
                     if (selectedStyle == "Borderless")
                     {
-                        int style = GetWindowLong(hWnd, GWL_STYLE);
                         style &= ~(WS_CAPTION | WS_THICKFRAME);
                         SetWindowLong(hWnd, GWL_STYLE, style);
-
-                        int w = (int)numericScreenResW.Value;
-                        int h = (int)numericScreenResH.Value;
-                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040 | SWP_NOSENDCHANGIG | SWP_ASYNCWINDOWPOS);
+                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040);
                     }
                     else if (selectedStyle == "Windowed")
-                    {
-                        int style = GetWindowLong(hWnd, GWL_STYLE);
-
+                    { 
                         style |= (WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MAXIMIZEBOX);
                         SetWindowLong(hWnd, GWL_STYLE, style);
-
-                        int w = (int)numericScreenResW.Value;
-                        int h = (int)numericScreenResH.Value;
 
                         int screenW = Screen.PrimaryScreen.Bounds.Width;
                         int screenH = Screen.PrimaryScreen.Bounds.Height;
@@ -248,22 +219,9 @@ namespace game_wrapper_ui
                         SetWindowPos(hWnd, IntPtr.Zero, posX, posY, w, h, 0x0040);
                     }
 
-                    if (checkBox_FullscreenOverlay.Checked)
-                    {
-                        selectedStyle = "Borderless";
-
-                        _projector = new ProjectorForm(hWnd, 30);
-                        _projector.Show();
-                    }
-
                     if (checkBoxCrosshair.Checked)
                     {
                         _overlay = new OverlayForm();
-
-                        if (_projector != null && !_projector.IsDisposed)
-                        {
-                            _overlay.Owner = _projector;
-                        }
 
                         _overlay.Show();
                     }
@@ -289,22 +247,11 @@ namespace game_wrapper_ui
 
         private void checkBox_FullscreenOverlay_CheckedChanged(object sender, EventArgs e)
         {
-            if (checkBox_FullscreenOverlay.Checked)
-            {
-                comboBoxWindowStyle.SelectedItem = "Borderless";
-                selectedStyle = "Borderless";
 
-                comboBoxWindowStyle.Enabled = false;
-            }
-            else
-            {
-                comboBoxWindowStyle.Enabled = true;
-            }
         }
 
         private void MainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (_projector != null) _projector.Dispose();
             if (_overlay != null) _overlay.Dispose();
         }
     }

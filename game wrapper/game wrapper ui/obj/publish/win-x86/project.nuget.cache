@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "7Sg6Hs0SauY=",
+  "success": true,
+  "projectFilePath": "C:\\codeProjects\\GameWrapper\\game wrapper\\game wrapper ui\\game wrapper ui.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\aunab\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x86\\10.0.7\\microsoft.netcore.app.runtime.win-x86.10.0.7.nupkg.sha512",
+    "C:\\Users\\aunab\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x86\\10.0.7\\microsoft.windowsdesktop.app.runtime.win-x86.10.0.7.nupkg.sha512",
+    "C:\\Users\\aunab\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x86\\10.0.7\\microsoft.aspnetcore.app.runtime.win-x86.10.0.7.nupkg.sha512"
+  ],
+  "logs": []
+}
