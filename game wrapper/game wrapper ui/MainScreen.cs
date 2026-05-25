@@ -17,10 +17,10 @@ namespace game_wrapper_ui
         [DllImport("user32.dll")]
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
-        [DllImport("psapi.dll")]
-        static extern bool EmptyWorkingSet(IntPtr hProcess);
-
         const int GWL_STYLE = -16;
+        const int GWL_EXSTYLE = -20;
+        const int WS_EX_APPWINDOW = 0x00040000;
+        const int WS_TOPMOST = 0x00000008;
         const int WS_CAPTION = 0x00C00000;
         const int WS_THICKFRAME = 0x00040000;
         const int WS_MAXIMIZEBOX = 0x00010000;
@@ -38,7 +38,7 @@ namespace game_wrapper_ui
             listProcesses.Items.Clear();
             var processes = Process.GetProcesses()
                 .Where(p => !string.IsNullOrEmpty(p.MainWindowTitle))
-                .OrderByDescending(p => p.ProcessName);
+                .OrderBy(p => p.ProcessName);
 
             foreach (var p in processes)
             {
@@ -63,7 +63,6 @@ namespace game_wrapper_ui
 
                 writer.WriteLine("[Limits]");
                 writer.WriteLine($"CoreCount={numericCPU_CoreCount.Value}");
-                writer.WriteLine($"MaxRAM_MB={numericRAM.Value}");
 
                 writer.WriteLine("[Features]");
                 writer.WriteLine($"Crosshair={(checkBoxCrosshair.Checked ? 1 : 0)}");
@@ -123,13 +122,7 @@ namespace game_wrapper_ui
             numericCPU_CoreCount.Maximum = logicalCores;
             numericCPU_CoreCount.Value = Math.Min(4, logicalCores);
 
-            //RAM limits
-            long totalMemoryBytes = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
-            int totalMemoryMB = (int)(totalMemoryBytes / (1024 * 1024));
-
-            numericRAM.Minimum = 500;
-            numericRAM.Maximum = totalMemoryMB;
-            numericRAM.Value = Math.Min(4096, totalMemoryMB);
+            //RAM limits (i scrapped it)
 
             //screen res
             int screenWidth = Screen.PrimaryScreen.Bounds.Width;
@@ -188,23 +181,26 @@ namespace game_wrapper_ui
 
                     if (_overlay != null && !_overlay.IsDisposed) _overlay.Close();
 
-                    EmptyWorkingSet(game.Handle);
-
                     // CPU & RAM
                     int cores = (int)numericCPU_CoreCount.Value;
-                    game.ProcessorAffinity = (IntPtr)((1 << cores) - 1);
-                    EmptyWorkingSet(game.Handle);
-
+                    long affinityMask = (1L << cores) - 1;
+                    game.ProcessorAffinity = (IntPtr)affinityMask;
+                    
+                    // Window Styling
                     int style = GetWindowLong(hWnd, GWL_STYLE);
+                    int exStyle = GetWindowLong(hWnd, GWL_EXSTYLE);
                     int w = (int)numericScreenResW.Value;
                     int h = (int)numericScreenResH.Value;
 
-                    // Window Styling
                     if (selectedStyle == "Borderless")
                     {
-                        style &= ~(WS_CAPTION | WS_THICKFRAME);
+                        style &= ~(WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MAXIMIZEBOX);
                         SetWindowLong(hWnd, GWL_STYLE, style);
-                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h, 0x0040);
+
+                        exStyle |= 0x00040000;
+                        SetWindowLong(hWnd, GWL_EXSTYLE, exStyle);
+
+                        SetWindowPos(hWnd, IntPtr.Zero, 0, 0, w, h,0x0020 | 0x0040);
                     }
                     else if (selectedStyle == "Windowed")
                     { 
@@ -217,13 +213,6 @@ namespace game_wrapper_ui
                         int posY = (screenH / 2) - (h / 2);
 
                         SetWindowPos(hWnd, IntPtr.Zero, posX, posY, w, h, 0x0040);
-                    }
-
-                    if (checkBoxCrosshair.Checked)
-                    {
-                        _overlay = new OverlayForm();
-
-                        _overlay.Show();
                     }
                      
                     SaveSettingsToIni();

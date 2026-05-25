@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("game wrapper ui")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f7c9e61574aa50b94e822da98f907aac119b241")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54c74e935b4e83961fb7771fe8e6d7029ee0c4ec")]
 [assembly: System.Reflection.AssemblyProductAttribute("game wrapper ui")]
 [assembly: System.Reflection.AssemblyTitleAttribute("game wrapper ui")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
